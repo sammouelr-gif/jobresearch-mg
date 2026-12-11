@@ -199,6 +199,21 @@ app.put('/api/me', requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+/* Suppression du compte (et de tout ce qui y est lié) */
+app.delete('/api/me', requireAuth, (req, res) => {
+  const id = req.user.id;
+  if (req.user.role === 'entreprise') {
+    db.prepare('DELETE FROM applications WHERE offer_id IN (SELECT id FROM offers WHERE employer_id = ?)').run(id);
+    db.prepare('DELETE FROM offers WHERE employer_id = ?').run(id);
+  } else {
+    db.prepare('DELETE FROM applications WHERE candidate_id = ?').run(id);
+  }
+  db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
+  db.prepare('DELETE FROM users WHERE id = ?').run(id);
+  res.clearCookie('sid');
+  res.json({ ok: true });
+});
+
 /* =========================================================
    OFFRES
    ========================================================= */

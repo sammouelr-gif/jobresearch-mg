@@ -82,6 +82,7 @@
           <button class="btn btn-blue btn-block" style="margin-top:1.3rem" type="submit" id="submitBtn">Publier l'offre</button>
           <button class="btn btn-line btn-block" style="margin-top:.6rem;display:none" type="button" id="cancelEdit" onclick="resetForm()">Annuler la modification</button>
         </form>
+        <button class="btn btn-red btn-block btn-sm" style="margin-top:1rem" onclick="deleteAccount()">Supprimer mon compte entreprise</button>
       </div>
 
       <div>
@@ -207,6 +208,12 @@ async function delOffer(id){
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
   await fetch('/api/auth/logout',{method:'POST'});location.href='/';
 });
+
+async function deleteAccount(){
+  if(!confirm("Supprimer définitivement votre compte ? Toutes vos offres et candidatures seront supprimées."))return;
+  try{ await fetch('/api/me',{method:'DELETE'}); location.href='/'; }
+  catch(e){ toast('Erreur') }
+}
 
 init().catch(()=>{});
 </script>
