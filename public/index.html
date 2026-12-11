@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job.research Madagascar — Offres d'emploi à Madagascar</title>
+<meta name="description" content="Job.research Madagascar : des milliers d'offres d'emploi, stages et missions freelance à Madagascar. Postulez en un clic." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#1466FF;
+    --blue-dark:#0B4AD1;
+    --blue-soft:#EAF1FF;
+    --ink:#0D0F12;
+    --ink-soft:#171A1F;
+    --grey:#6B7280;
+    --line:#E8EAEF;
+    --white:#fff;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(13,15,18,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;padding:.85rem 1.6rem;border-radius:999px;transition:.25s}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:inherit;border:1.5px solid rgba(255,255,255,.28)}
+  .btn-ghost:hover{border-color:#fff}
+
+  /* ---------- LOGO ---------- */
+  .logo{display:flex;align-items:center;gap:.7rem}
+  .logo svg{height:42px;width:auto}
+  .logo .lname{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;line-height:1.1}
+  .logo .lname span{color:var(--blue)}
+  .logo .ltag{font-size:.62rem;letter-spacing:.32em;color:var(--grey);font-weight:600;text-transform:uppercase}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .menu{display:flex;gap:2.2rem;font-size:.92rem;font-weight:500}
+  .menu a{position:relative;padding:.3rem 0;color:#3B4048}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--blue);transition:.25s}
+  .menu a:hover{color:var(--ink)}
+  .menu a:hover::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:1rem}
+  .icon-btn{width:42px;height:42px;border-radius:50%;background:#F3F4F7;display:grid;place-items:center;border:none;cursor:pointer;transition:.2s}
+  .icon-btn:hover{background:var(--blue-soft)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--ink);display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:5.5rem 0 6.5rem}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(600px 340px at 12% 8%,rgba(20,102,255,.28),transparent 65%),
+    radial-gradient(700px 420px at 85% 90%,rgba(20,102,255,.18),transparent 70%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#9DBAFF;background:rgba(20,102,255,.16);border:1px solid rgba(20,102,255,.4);padding:.45rem 1rem;border-radius:999px;margin-bottom:1.6rem}
+  .hero h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--blue);position:relative}
+  .hero p.lead{color:#A9AEB8;max-width:34rem;margin-top:1.4rem;font-size:1.02rem}
+  .search-bar{display:flex;gap:.6rem;background:#fff;border-radius:999px;padding:.5rem .5rem .5rem 1.4rem;margin-top:2.2rem;max-width:34rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .search-bar input{flex:1;border:none;outline:none;font-family:inherit;font-size:.95rem;background:transparent;color:var(--ink);min-width:0}
+  .search-bar input::placeholder{color:#9AA0AB}
+  .trust{display:flex;align-items:center;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+  .avatars{display:flex}
+  .avatars span{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);margin-left:-12px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff}
+  .avatars span:first-child{margin-left:0}
+  .stars{color:#FFB020;letter-spacing:2px;font-size:.9rem}
+  .trust small{color:#A9AEB8;display:block;font-size:.8rem}
+  .hero-art{position:relative}
+  .hero-card{background:#fff;border-radius:26px;padding:1.6rem;color:var(--ink);box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+  .hero-card h4{font-size:.95rem;font-weight:700;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+  .mini-job{display:flex;gap:.8rem;align-items:center;padding:.75rem;border-radius:14px;transition:.2s}
+  .mini-job:hover{background:#F6F8FC}
+  .mini-job .co{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.85rem;flex:none}
+  .mini-job b{font-size:.88rem;display:block}
+  .mini-job small{color:var(--grey);font-size:.75rem}
+  .mini-job .tag{margin-left:auto;font-size:.65rem;font-weight:700;background:var(--blue-soft);color:var(--blue);padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+  .float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.8rem 1.1rem;box-shadow:var(--shadow);font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:.6rem;animation:float 4s ease-in-out infinite}
+  .float i{width:32px;height:32px;border-radius:9px;background:var(--blue-soft);display:grid;place-items:center;font-style:normal}
+  .f1{top:-24px;right:6%}
+  .f2{bottom:-26px;left:-4%;animation-delay:1.4s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ---------- CATEGORIES ---------- */
+  section{padding:5.5rem 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+  .kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:.7rem}
+  h2{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .sec-head p{color:var(--grey);max-width:30rem;font-size:.95rem}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .cat{border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;background:#fff;transition:.28s;cursor:pointer}
+  .cat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .cat .ic{width:52px;height:52px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center;margin-bottom:1.1rem}
+  .cat h3{font-size:1.05rem;font-weight:700}
+  .cat small{color:var(--grey);font-size:.82rem}
+  .cat .go{margin-top:1.1rem;font-size:.8rem;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:.4rem}
+  .cat.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cat.dark small{color:#A9AEB8}
+  .cat.dark .ic{background:rgba(20,102,255,.22)}
+  .cat.dark:hover{box-shadow:0 24px 60px rgba(13,15,18,.35)}
+
+  /* ---------- BRAND STRIP ---------- */
+  .strip{background:var(--ink);border-radius:26px;padding:2rem 2.4rem;display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;justify-content:space-between;color:#fff}
+  .strip .lbl{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#8A9099;font-weight:600;max-width:11rem;line-height:1.7}
+  .brands{display:flex;gap:2.6rem;flex-wrap:wrap;align-items:center;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:#fff;opacity:.92}
+  .brands span{display:flex;align-items:center;gap:.45rem;transition:.2s;cursor:pointer}
+  .brands span:hover{color:var(--blue)}
+
+  /* ---------- TALENT / STATS ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .split.rev .txt{order:2}
+  .checks{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
+  .checks li{display:flex;gap:.8rem;align-items:flex-start;font-size:.93rem;color:#3B4048}
+  .checks i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:800;margin-top:2px}
+  .art{position:relative;background:linear-gradient(160deg,#F2F6FF,#E3ECFF);border-radius:28px;padding:2.4rem;min-height:340px;overflow:hidden;display:grid;place-items:center}
+  .art::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--blue);opacity:.14;right:-70px;top:-70px}
+  .map-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(20,102,255,.35) 1.5px,transparent 1.5px);background-size:22px 22px;opacity:.5}
+  .art .person{position:relative;width:190px;height:190px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden}
+  .chip{position:absolute;background:#fff;border-radius:999px;padding:.5rem .9rem;font-size:.75rem;font-weight:700;box-shadow:var(--shadow);display:flex;gap:.45rem;align-items:center;z-index:2}
+  .chip i{font-style:normal}
+  .c1{top:14%;left:6%}
+  .c2{bottom:16%;right:6%}
+  .c3{bottom:6%;left:16%}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+  .stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+  .stat span{color:var(--grey);font-size:.82rem}
+
+  /* ---------- JOBS ---------- */
+  .jobs-sec{background:#F7F8FA}
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.2rem;font-size:.83rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;color:#3B4048}
+  .pill:hover{border-color:var(--blue);color:var(--blue)}
+  .pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .job{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:.28s;display:flex;flex-direction:column;gap:.9rem}
+  .job:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .job-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+  .job .co-logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800}
+  .save{background:none;border:none;cursor:pointer;color:#C4C8CF;font-size:1.1rem;transition:.2s}
+  .save:hover,.save.on{color:var(--blue)}
+  .job h3{font-size:1rem;font-weight:700;line-height:1.35}
+  .job .co-name{font-size:.83rem;color:var(--grey)}
+  .meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .meta span{font-size:.7rem;font-weight:600;background:#F1F3F7;color:#4B5160;padding:.32rem .7rem;border-radius:999px}
+  .meta span.b{background:var(--blue-soft);color:var(--blue)}
+  .job-foot{margin-top:auto;padding-top:.9rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--grey)}
+  .job-foot b{color:var(--ink);font-size:.85rem}
+  .job-foot .apply{color:var(--blue);font-weight:700}
+  .more{text-align:center;margin-top:2.6rem}
+
+  /* ---------- EXPERTS (dark) ---------- */
+  .dark-sec{background:var(--ink);color:#fff;border-radius:32px;padding:4.5rem 3rem;position:relative;overflow:hidden}
+  .dark-sec::before{content:"";position:absolute;width:520px;height:520px;background:radial-gradient(circle,rgba(20,102,255,.3),transparent 65%);top:-180px;right:-120px}
+  .dark-sec .wrap-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+  .dark-sec h2{color:#fff}
+  .dark-sec p.sub{color:#A9AEB8;margin-top:1.1rem;font-size:.95rem;max-width:30rem}
+  .expert-list{display:grid;gap:1.4rem}
+  .expert{display:flex;gap:1.1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.3rem 1.4rem;transition:.25s}
+  .expert:hover{background:rgba(20,102,255,.14);border-color:rgba(20,102,255,.5);transform:translateX(6px)}
+  .expert .ic{width:46px;height:46px;border-radius:13px;background:rgba(20,102,255,.22);display:grid;place-items:center;flex:none}
+  .expert h4{font-size:.98rem;font-weight:700;margin-bottom:.3rem}
+  .expert p{font-size:.83rem;color:#A9AEB8}
+  .expert-photo{background:linear-gradient(160deg,#1466FF33,transparent);border:1px solid rgba(255,255,255,.12);border-radius:26px;min-height:320px;display:grid;place-items:center;text-align:center;padding:2rem;position:relative}
+  .expert-photo .circle{width:170px;height:170px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);font-weight:800;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .expert-photo .quote{margin-top:1.4rem;font-size:.9rem;color:#C9CDD4;font-style:italic}
+
+  /* ---------- CTA / NEWSLETTER ---------- */
+  .cta{background:var(--blue);border-radius:32px;padding:4rem 3rem;color:#fff;text-align:center;position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.12);top:-160px;left:-120px}
+  .cta h2{color:#fff;position:relative}
+  .cta p{color:#DCE8FF;max-width:36rem;margin:1rem auto 0;position:relative}
+  .cta-form{display:flex;gap:.6rem;max-width:32rem;margin:2rem auto 0;background:#fff;border-radius:999px;padding:.45rem .45rem .45rem 1.4rem;position:relative}
+  .cta-form input{flex:1;border:none;outline:none;font-family:inherit;font-size:.92rem;min-width:0;background:transparent}
+  .cta-form .btn-blue{background:var(--ink)}
+  .cta-form .btn-blue:hover{background:#000}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#fff;padding:4.5rem 0 2rem;margin-top:5.5rem}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem}
+  .f-grid p{color:#8A9099;font-size:.87rem;margin-top:1.1rem;max-width:17rem}
+  .f-grid h5{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#8A9099;margin-bottom:1.2rem;font-weight:700}
+  .f-grid ul{list-style:none;display:grid;gap:.7rem;font-size:.9rem;color:#C9CDD4}
+  .f-grid ul a:hover{color:var(--blue)}
+  .news{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.35rem .35rem .35rem 1.1rem;margin-top:1rem}
+  .news input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:inherit;font-size:.85rem;min-width:0}
+  .news input::placeholder{color:#71767F}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#71767F}
+  .socials{display:flex;gap:.7rem}
+  .socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:.2s;font-size:.8rem}
+  .socials a:hover{background:var(--blue)}
+
+  /* ---------- TOAST ---------- */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:.9rem 1.5rem;border-radius:999px;font-size:.87rem;font-weight:600;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:.4s;z-index:100}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero .wrap,.split,.dark-sec .wrap-in{grid-template-columns:1fr}
+    .split.rev .txt{order:0}
+    .cats,.jobs{grid-template-columns:repeat(2,1fr)}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .menu,#authBox{display:none}
+    .burger{display:flex}
+    .hero-art{display:none}
+    section{padding:4rem 0}
+    .dark-sec,.cta{padding:3rem 1.5rem;border-radius:24px}
+    .strip{padding:1.6rem}
+    .brands{gap:1.4rem;font-size:1rem}
+  }
+  @media(max-width:620px){
+    .cats,.jobs,.stats,.f-grid{grid-template-columns:1fr}
+    .search-bar{flex-direction:column;border-radius:22px;padding:1rem;gap:.8rem}
+    .search-bar .btn{justify-content:center}
+    .sec-head{align-items:flex-start}
+  }
+  .mobile-menu{display:none;flex-direction:column;gap:.2rem;padding:1rem 0 1.4rem;border-top:1px solid var(--line)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:.75rem 0;font-weight:600;border-bottom:1px solid #F1F3F7}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo" aria-label="Job.research Madagascar">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Logo Job.research">
+          <rect x="4" y="4" width="112" height="112" fill="#0F6CFF"/>
+          <text x="60" y="44" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="800" textLength="96" lengthAdjust="spacingAndGlyphs">Job.research</text>
+          <text x="100" y="62" text-anchor="end" fill="#fff" font-family="Inter,Arial" font-size="11" font-weight="500" textLength="58" lengthAdjust="spacingAndGlyphs">MADAGASCAR</text>
+        </svg>
+        <div>
+          <div class="lname">Job.<span>research</span></div>
+          <div class="ltag">Madagascar</div>
+        </div>
+      </a>
+
+      <div class="menu">
+        <a href="#accueil">Accueil</a>
+        <a href="#offres">Offres</a>
+        <a href="#secteurs">Secteurs</a>
+        <a href="#recruteurs">Recruteurs</a>
+        <a href="#conseils">Conseils</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Rechercher" onclick="document.getElementById('q').focus()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D0F12" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <div id="authBox" style="display:flex;gap:.7rem;align-items:center"></div>
+        <button class="burger" aria-label="Menu" onclick="document.getElementById('mm').classList.toggle('open')">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mm">
+      <a href="#accueil">Accueil</a>
+      <a href="#offres">Offres</a>
+      <a href="#secteurs">Secteurs</a>
+      <a href="#recruteurs">Recruteurs</a>
+      <a href="#conseils">Conseils</a>
+      <div id="mmAuth" style="display:grid;gap:.4rem;margin-top:.8rem"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil" style="padding-top:4.5rem">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">🇲🇬 + de 12 000 offres actives</span>
+      <h1>Débloquez votre<br>prochaine <em>opportunité</em><br>à Madagascar</h1>
+      <p class="lead">Explorez des milliers d'offres adaptées à vos compétences et à vos ambitions. Des startups d'Antananarivo aux grandes entreprises, trouvez le poste qui fera avancer votre carrière.</p>
+
+      <form class="search-bar" onsubmit="return searchNow(event)">
+        <input id="q" type="text" placeholder="Métier, mot-clé ou entreprise…" aria-label="Recherche">
+        <input id="loc" type="text" placeholder="Ville" style="max-width:110px;border-left:1px solid #EEE;padding-left:.9rem" aria-label="Ville">
+        <button class="btn btn-blue" type="submit">Rechercher</button>
+      </form>
+
+      <div class="trust">
+        <div class="avatars">
+          <span style="background:#1466FF">AR</span>
+          <span style="background:#0D0F12">SH</span>
+          <span style="background:#0B4AD1">JM</span>
+          <span style="background:#5B8CFF">LN</span>
+        </div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <small>1 200+ candidats ont trouvé un job cette semaine</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-card">
+        <h4>Offres fraîches aujourd'hui <span style="color:var(--blue);font-size:.75rem">Voir tout →</span></h4>
+        <div class="mini-job"><div class="co" style="background:#1466FF">AX</div><div><b>Développeur Full-Stack</b><small>Axian Group · Antananarivo</small></div><span class="tag">CDI</span></div>
+        <div class="mini-job"><div class="co" style="background:#0D0F12">CM</div><div><b>Comptable Senior</b><small>Cabinet M. · Antananarivo</small></div><span class="tag">CDI</span></div>
+        <div class="mini-job"><div class="co" style="background:#0B4AD1">TG</div><div><b>Chargé·e de clientèle</b><small>Telma · Toamasina</small></div><span class="tag">CDD</span></div>
+        <div class="mini-job"><div class="co" style="background:#5B8CFF">RV</div><div><b>Stagiaire Marketing</b><small>Rova Media · Antananarivo</small></div><span class="tag">Stage</span></div>
+      </div>
+      <div class="float f1"><i>✅</i> Candidature envoyée en 1 clic</div>
+      <div class="float f2"><i>📈</i> +38 % de réponses cette semaine</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTEURS ============ -->
+<section id="secteurs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Explorez</div>
+        <h2>Trouvez votre voie et<br>découvrez les opportunités</h2>
+      </div>
+      <p>Que vous souhaitiez évoluer dans un nouveau secteur ou approfondir votre domaine actuel, on a la bonne opportunité pour vous.</p>
+    </div>
+
+    <div class="cats">
+      <div class="cat dark">
+        <div class="ic">📊</div>
+        <h3>Marketing &amp; Communication</h3>
+        <small>48 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+      <div class="cat">
+        <div class="ic">💳</div>
+        <h3>Finance &amp; Comptabilité</h3>
+        <small>49 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+      <div class="cat">
+        <div class="ic">💻</div>
+        <h3>Informatique &amp; Digital</h3>
+        <small>30 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+      <div class="cat">
+        <div class="ic">⚙️</div>
+        <h3>Ingénierie &amp; Technique</h3>
+        <small>27 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+      <div class="cat">
+        <div class="ic">🏪</div>
+        <h3>Commerce &amp; Vente</h3>
+        <small>88 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+      <div class="cat">
+        <div class="ic">👥</div>
+        <h3>Ressources Humaines</h3>
+        <small>26 offres disponibles</small>
+        <div class="go">Explorer →</div>
+      </div>
+    </div>
+
+    <div class="strip" style="margin-top:3rem">
+      <div class="lbl">Ils recrutent<br>avec nous</div>
+      <div class="brands">
+        <span>🟠 Orange</span>
+        <span>◆ Axian</span>
+        <span>🔺 Telma</span>
+        <span>🟡 Jovena</span>
+        <span>⭐ Bolloré</span>
+        <span>🌿 Cofina</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TALENT / RECRUTEURS ============ -->
+<section id="recruteurs" style="background:#F7F8FA">
+  <div class="wrap split rev">
+    <div class="txt">
+      <div class="kicker">Pour les recruteurs</div>
+      <h2>Recrutez les meilleurs talents, partout à Madagascar</h2>
+      <p style="color:var(--grey);margin-top:1.1rem;font-size:.95rem">Élargissez votre recherche et touchez des professionnels qualifiés de toute l'île. Notre équipe vérifie chaque offre pour garantir un pipeline de candidatures de qualité.</p>
+      <ul class="checks">
+        <li><i>✓</i> Portée nationale — Antananarivo, Toamasina, Fianarantsoa, Nosy Be…</li>
+        <li><i>✓</i> Ciblage précis par compétences, ville et type de contrat</li>
+        <li><i>✓</i> Statistiques en temps réel sur vos offres</li>
+        <li><i>✓</i> Vérification anti-fraude sur chaque annonce</li>
+      </ul>
+      <div style="display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap">
+        <a href="/signup.html" class="btn btn-dark">Publier une offre</a>
+        <a href="#conseils" class="btn" style="background:#fff;border:1.5px solid var(--line)">Voir les tarifs</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12k+</b><span>offres actives</span></div>
+        <div class="stat"><b>850+</b><span>entreprises</span></div>
+        <div class="stat"><b>140k+</b><span>candidats</span></div>
+      </div>
+    </div>
+
+    <div class="art">
+      <div class="map-dots"></div>
+      <div class="chip c1"><i>🎯</i> 142 CV correspondants</div>
+      <div class="chip c2"><i>⚡</i> Offres vérifiées</div>
+      <div class="chip c3"><i>📍</i> 10 villes couvertes</div>
+      <div class="person">
+        <svg viewBox="0 0 200 200" width="190" height="190" aria-hidden="true">
+          <rect width="200" height="200" fill="#EAF1FF"/>
+          <circle cx="100" cy="78" r="34" fill="#1466FF"/>
+          <path d="M35 200c6-42 32-64 65-64s59 22 65 64z" fill="#0D0F12"/>
+          <rect x="70" y="150" width="60" height="42" rx="6" fill="#fff" stroke="#0D0F12" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFRES ============ -->
+<section class="jobs-sec" id="offres">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Offres en vedette</div>
+        <h2>Des opportunités faites pour vous</h2>
+      </div>
+      <a href="#" class="btn btn-dark">Toutes les offres</a>
+    </div>
+
+    <div class="filters">
+      <button class="pill on" data-f="all">Toutes</button>
+      <button class="pill" data-f="CDI">CDI</button>
+      <button class="pill" data-f="CDD">CDD</button>
+      <button class="pill" data-f="Stage">Stage</button>
+      <button class="pill" data-f="Freelance">Freelance</button>
+      <button class="pill" data-f="Remote">Télétravail</button>
+    </div>
+
+    <div class="jobs" id="jobGrid">
+      <!-- rempli par JS -->
+    </div>
+
+    <div class="more"><button class="btn btn-blue" id="loadMore">Charger plus d'offres</button></div>
+  </div>
+</section>
+
+<!-- ============ CONSEILS / EXPERTS ============ -->
+<section id="conseils">
+  <div class="wrap">
+    <div class="dark-sec">
+      <div class="wrap-in">
+        <div>
+          <div class="kicker" style="color:#5B8CFF">Conseils</div>
+          <h2>L'accompagnement de nos experts</h2>
+          <p class="sub">Obtenez des conseils précieux pour avancer dans votre recherche d'emploi, de la rédaction du CV à la négociation salariale. Votre carrière mérite la meilleure stratégie.</p>
+          <div class="expert-list" style="margin-top:2rem">
+            <div class="expert">
+              <div class="ic">📝</div>
+              <div><h4>CV qui décrochent des entretiens</h4><p>Modèles et mots-clés validés par les recruteurs malgaches.</p></div>
+            </div>
+            <div class="expert">
+              <div class="ic">🤝</div>
+              <div><h4>Comprendre la culture d'entreprise</h4><p>Préparez vos entretiens avec les références de chaque secteur.</p></div>
+            </div>
+            <div class="expert">
+              <div class="ic">💬</div>
+              <div><h4>Connectez-vous aux recruteurs</h4><p>Échangez directement avec les équipes RH qui embauchent.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="expert-photo">
+          <div class="circle">
+            <svg viewBox="0 0 200 200" width="170" height="170" aria-hidden="true">
+              <rect width="200" height="200" fill="#fff"/>
+              <circle cx="100" cy="74" r="32" fill="#1466FF"/>
+              <path d="M40 200c5-40 28-60 60-60s55 20 60 60z" fill="#0D0F12"/>
+              <path d="M78 96h44v18H78z" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="quote">« Depuis Job.research, j'ai décroché 3 entretiens en 2 semaines à Antananarivo. »</div>
+          <div style="font-size:.78rem;color:#8A9099;margin-top:.4rem">— Fanja R., assistante RH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ne ratez plus aucune offre d'emploi</h2>
+      <p>Recevez les nouvelles offres correspondant à votre recherche directement dans votre boîte mail, chaque matin.</p>
+      <form class="cta-form" onsubmit="return subscribe(event)">
+        <input type="email" required placeholder="Votre adresse e-mail" aria-label="E-mail">
+        <button class="btn btn-blue" type="submit">Créer mon alerte</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo">
+          <svg viewBox="0 0 120 120" style="height:44px" role="img" aria-label="Logo Job.research">
+            <rect x="4" y="4" width="112" height="112" fill="#0F6CFF"/>
+            <text x="60" y="44" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="800" textLength="96" lengthAdjust="spacingAndGlyphs">Job.research</text>
+            <text x="100" y="62" text-anchor="end" fill="#fff" font-family="Inter,Arial" font-size="11" font-weight="500" textLength="58" lengthAdjust="spacingAndGlyphs">MADAGASCAR</text>
+          </svg>
+          <div><div class="lname" style="color:#fff">Job.<span style="color:var(--blue)">research</span></div><div class="ltag" style="color:#71767F">Madagascar</div></div>
+        </a>
+        <p>La plateforme d'offres d'emploi qui connecte les talents et les recruteurs partout à Madagascar. CDI, CDD, stage et freelance.</p>
+      </div>
+
+      <div>
+        <h5>Candidats</h5>
+        <ul>
+          <li><a href="#offres">Rechercher un emploi</a></li>
+          <li><a href="#offres">Alertes emploi</a></li>
+          <li><a href="#conseils">CV &amp; conseils</a></li>
+          <li><a href="#">Espace candidat</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Entreprises</h5>
+        <ul>
+          <li><a href="#recruteurs">Publier une offre</a></li>
+          <li><a href="#recruteurs">Tarifs</a></li>
+          <li><a href="#">Recherche de CV</a></li>
+          <li><a href="#">Contact commercial</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Newsletter</h5>
+        <p style="margin-top:0">Les meilleures offres de la semaine, chaque vendredi.</p>
+        <form class="news" onsubmit="return subscribe(event)">
+          <input type="email" required placeholder="Votre e-mail" aria-label="E-mail newsletter">
+          <button class="btn btn-blue" type="submit" style="padding:.6rem 1.2rem;font-size:.83rem">S'abonner</button>
+        </form>
+        <div class="socials" style="margin-top:1.2rem">
+          <a href="https://web.facebook.com/jobresearch.mg" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© 2026 Job.research Madagascar — Tous droits réservés.</span>
+      <span>Mentions légales · Confidentialité · Conditions d'utilisation</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓</div>
+
+<script>
+  /* ---------- Données d'offres ---------- */
+  const SEED_JOBS = [
+    {t:"Développeur Full-Stack (React / Node)", c:"Axian Group", v:"Antananarivo", ty:"CDI", s:"Informatique", col:"#1466FF", d:"il y a 2 h", sal:"2,5 – 3,5 M Ar"},
+    {t:"Comptable Senior H/F", c:"Cabinet M&F", v:"Antananarivo", ty:"CDI", s:"Finance", col:"#0D0F12", d:"il y a 5 h", sal:"1,8 – 2,4 M Ar"},
+    {t:"Chargé·e de clientèle BPO", c:"Foundever MG", v:"Antananarivo", ty:"CDD", s:"Support", col:"#0B4AD1", d:"il y a 1 j", sal:"1,2 M Ar"},
+    {t:"Stagiaire Marketing Digital", c:"Rova Media", v:"Antananarivo", ty:"Stage", s:"Marketing", col:"#5B8CFF", d:"il y a 1 j", sal:"Indemnité"},
+    {t:"Ingénieur Génie Civil – chantier hôtelier", c:"SCB", v:"Toamasina", ty:"CDI", s:"BTP", col:"#0D0F12", d:"il y a 2 j", sal:"2,8 M Ar"},
+    {t:"Community Manager (Freelance)", c:"Studio Halo", v:"Remote", ty:"Freelance", s:"Marketing", col:"#1466FF", d:"il y a 2 j", sal:"Par mission"},
+    {t:"Responsable RH H/F", c:"Groupe Sipromad", v:"Antananarivo", ty:"CDI", s:"RH", col:"#0B4AD1", d:"il y a 3 j", sal:"2,2 – 3 M Ar"},
+    {t:"Technicien Réseau & Systèmes", c:"Telma", v:"Antananarivo", ty:"CDD", s:"Informatique", col:"#1466FF", d:"il y a 3 j", sal:"1,6 M Ar"},
+    {t:"Commercial Terrain – Antsirabe", c:"Jovena", v:"Antsirabe", ty:"CDI", s:"Vente", col:"#0D0F12", d:"il y a 4 j", sal:"1,5 M Ar + prime"},
+    {t:"Data Analyst (télétravail)", c:"Nacre Solutions", v:"Remote", ty:"Remote", s:"Informatique", col:"#5B8CFF", d:"il y a 4 j", sal:"3 – 4,5 M Ar"},
+    {t:"Assistant·e comptable – stage", c:"FaniRH", v:"Antananarivo", ty:"Stage", s:"Finance", col:"#0B4AD1", d:"il y a 5 j", sal:"Indemnité"},
+    {t:"Cuisinier H/F – resort", c:"Domaine La Lagune", v:"Nosy Be", ty:"CDI", s:"Tourisme", col:"#1466FF", d:"il y a 6 j", sal:"1,4 M Ar"}
+  ];
+  let JOBS = SEED_JOBS.slice();
+  const state = {f:"all", n:6};
+
+  /* ---------- Compte / session ---------- */
+  let ME = null;
+  async function loadMe(){
+    try{ const r = await fetch('/api/auth/me'); if(r.ok) ME = await r.json(); }catch(e){}
+    paintAuth();
+  }
+  function paintAuth(){
+    const box = document.getElementById('authBox');
+    const mm = document.getElementById('mmAuth');
+    if(ME){
+      const href = ME.role==='entreprise' ? '/espace-entreprise.html' : '/espace-candidat.html';
+      const label = ME.role==='entreprise' ? 'Espace entreprise' : 'Mon espace';
+      box.innerHTML = `<a href="${href}" class="btn btn-dark">${label}</a>`;
+      mm.innerHTML = `<a href="${href}">${label}</a><a href="#" onclick="logout(event)">Déconnexion</a>`;
+    }else{
+      box.innerHTML = `<a href="/login.html" class="btn btn-line">Connexion</a><a href="/signup.html" class="btn btn-blue">S'inscrire</a>`;
+      mm.innerHTML = `<a href="/login.html">Connexion</a><a href="/signup.html" style="color:var(--blue)">Créer un compte</a>`;
+    }
+  }
+  async function logout(e){
+    if(e) e.preventDefault();
+    await fetch('/api/auth/logout',{method:'POST'});
+    ME=null; paintAuth(); toast('Vous êtes déconnecté');
+  }
+
+  /* ---------- Offres depuis le serveur ---------- */
+  const COLORS = ['#1466FF','#0D0F12','#0B4AD1','#5B8CFF'];
+  function colorFor(title){ let h=0; for(const ch of String(title)) h=(h*31+ch.charCodeAt(0))>>>0; return COLORS[h%COLORS.length]; }
+  function ago(ts){ const d=Math.floor((Date.now()-ts)/86400e3); if(d<1)return "aujourd'hui"; if(d===1)return 'hier'; return 'il y a '+d+' j'; }
+  async function loadJobs(){
+    try{
+      const r = await fetch('/api/offres');
+      if(r.ok){
+        const rows = await r.json();
+        if(rows.length) JOBS = rows.map(o=>({id:o.id, t:o.title, c:o.company, v:o.city, ty:o.type, s:o.sector||'—', col:colorFor(o.title), d:ago(o.created_at), sal:o.salary||'—'}));
+      }
+    }catch(e){}
+    render();
+  }
+
+  /* ---------- Postuler ---------- */
+  async function applyTo(id){
+    if(!ME){ toast('Connectez-vous pour postuler'); setTimeout(()=>location.href='/login.html',900); return; }
+    if(ME.role!=='candidat'){ toast('Les entreprises ne postulent pas 🙂'); return; }
+    try{
+      const r = await fetch(`/api/offres/${id}/apply`, {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+      const j = await r.json();
+      toast(r.ok ? 'Candidature envoyée ✓' : (j.error||'Erreur'));
+    }catch(e){ toast('Erreur réseau'); }
+  }
+  async function init(){ await Promise.all([loadMe(), loadJobs()]); }
+
+  const grid = document.getElementById('jobGrid');
+  function initials(s){return s.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+  function render(){
+    const list = JOBS.filter(j => state.f==="all" || j.ty===state.f || (state.f==="Remote" && (j.ty==="Remote"||j.v==="Remote")));
+    grid.innerHTML = list.slice(0,state.n).map(j=>`
+      <article class="job">
+        <div class="job-top">
+          <div class="co-logo" style="background:${j.col}">${initials(j.c)}</div>
+          <button class="save" aria-label="Sauvegarder" onclick="this.classList.toggle('on');toast('Offre sauvegardée ✓')">♡</button>
+        </div>
+        <div>
+          <h3>${j.t}</h3>
+          <div class="co-name">${j.c} · ${j.v}</div>
+        </div>
+        <div class="meta">
+          <span class="b">${j.ty}</span><span>${j.s}</span><span>${j.sal}</span>
+        </div>
+        <div class="job-foot">
+          <span>Publié ${j.d}</span>
+          <a href="#" class="apply" onclick="applyTo(${j.id});return false">Postuler →</a>
+        </div>
+      </article>`).join('') || `<p style="color:var(--grey)">Aucune offre dans cette catégorie pour le moment.</p>`;
+    document.getElementById('loadMore').style.display = list.length > state.n ? '' : 'none';
+  }
+  document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+    p.classList.add('on'); state.f=p.dataset.f; state.n=6; render();
+  }));
+  document.getElementById('loadMore').addEventListener('click',()=>{state.n+=6;render()});
+  init();
+
+  /* ---------- Toast ---------- */
+  let tId;
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tId);tId=setTimeout(()=>t.classList.remove('show'),2600)}
+
+  /* ---------- Formulaires ---------- */
+  function searchNow(e){
+    e.preventDefault();
+    const q=document.getElementById('q').value.trim();
+    document.getElementById('offres').scrollIntoView({behavior:'smooth'});
+    toast(q? `Recherche : « ${q} » — ${JOBS.length} résultats` : 'Voici toutes les offres du moment');
+    return false;
+  }
+  function subscribe(e){e.preventDefault();e.target.reset();toast('Inscription confirmée ! Vous recevrez nos offres 📩');return false}
+
+  /* ---------- Fermer menu mobile au clic ---------- */
+  document.querySelectorAll('#mm a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mm').classList.remove('open')));
+</script>
+</body>
+</html>

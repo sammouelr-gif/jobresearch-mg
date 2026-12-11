@@ -1,0 +1,107 @@
+/* ===== Job.research Madagascar — styles communes (auth + espaces) ===== */
+:root{
+  --blue:#1466FF;
+  --blue-dark:#0B4AD1;
+  --blue-soft:#EAF1FF;
+  --ink:#0D0F12;
+  --grey:#6B7280;
+  --line:#E8EAEF;
+  --radius:18px;
+  --shadow:0 18px 50px rgba(13,15,18,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:#F7F8FA;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.wrap{width:min(1100px,92%);margin:0 auto}
+
+/* --- header --- */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.7rem}
+.logo svg{height:42px;width:42px}
+.logo .lname{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;line-height:1.1}
+.logo .lname span{color:var(--blue)}
+.logo .ltag{font-size:.62rem;letter-spacing:.32em;color:var(--grey);font-weight:600;text-transform:uppercase}
+.nav-actions{display:flex;gap:.8rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;cursor:pointer;font-weight:600;font-size:.92rem;padding:.8rem 1.5rem;border-radius:999px;transition:.25s}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-red{background:#fff;border:1.5px solid #FFD9D9;color:#D93025}
+.btn-red:hover{background:#FFF3F3}
+.btn-sm{padding:.5rem 1rem;font-size:.8rem}
+.btn-block{width:100%}
+
+/* --- cartes / formulaires --- */
+main{flex:1;padding:3rem 0 4rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2.2rem;box-shadow:var(--shadow)}
+.auth-card{width:min(460px,92%);margin:2.5rem auto}
+.auth-card.wide{width:min(620px,92%)}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--grey);font-size:.92rem;margin:.5rem 0 1.6rem}
+label{display:block;font-size:.8rem;font-weight:700;margin:1.1rem 0 .35rem;color:#3B4048}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.85rem 1rem;font-family:inherit;font-size:.93rem;background:#fff;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,102,255,.12)}
+textarea{resize:vertical;min-height:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{background:#FFF3F3;color:#D93025;border:1px solid #FFD9D9;border-radius:12px;padding:.75rem 1rem;font-size:.87rem;font-weight:600;margin-top:1.2rem;display:none}
+.err.show{display:block}
+.hint{font-size:.83rem;color:var(--grey);margin-top:1.4rem;text-align:center}
+.hint a{color:var(--blue);font-weight:700}
+
+/* --- choix de rôle --- */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.4rem}
+.role{border:2px solid var(--line);border-radius:16px;padding:1.1rem;cursor:pointer;transition:.2s;background:#fff}
+.role:hover{border-color:#B9CCFF}
+.role.on{border-color:var(--blue);background:var(--blue-soft)}
+.role b{display:block;font-size:.95rem;margin-bottom:.25rem}
+.role small{color:var(--grey);font-size:.78rem}
+.role .emo{font-size:1.4rem;display:block;margin-bottom:.5rem}
+
+/* --- espaces --- */
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.page-head h1{font-size:1.6rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.grid-2{display:grid;grid-template-columns:340px 1fr;gap:1.4rem;align-items:start}
+.grid-2.equal{grid-template-columns:1fr 1fr}
+.list{display:grid;gap:.9rem}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;transition:.2s}
+.item:hover{box-shadow:var(--shadow)}
+.item h3{font-size:.98rem;font-weight:700}
+.item .meta{color:var(--grey);font-size:.82rem;margin-top:.25rem}
+.item .actions{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:700;background:var(--blue-soft);color:var(--blue);padding:.3rem .7rem;border-radius:999px}
+.tag.grey{background:#F1F3F7;color:#4B5160}
+.tag.green{background:#E7F7EE;color:#12894B}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:16px;padding:2.2rem;text-align:center;color:var(--grey);font-size:.9rem}
+.stat-row{display:flex;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.stat-row .s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.4rem;flex:1;min-width:150px}
+.stat-row .s b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.stat-row .s span{font-size:.78rem;color:var(--grey)}
+.applicants{margin-top:.9rem;border-top:1px dashed var(--line);padding-top:.9rem;display:none}
+.applicants.open{display:block}
+.cand{display:flex;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid #F3F4F7;flex-wrap:wrap}
+.cand:last-child{border-bottom:none}
+.cand .av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.cand b{font-size:.88rem;display:block}
+.cand small{color:var(--grey);font-size:.78rem}
+.cand a{margin-left:auto;color:var(--blue);font-weight:700;font-size:.82rem}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:.9rem 1.5rem;border-radius:999px;font-size:.87rem;font-weight:600;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:.4s;z-index:100}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--ink);color:#8A9099;padding:1.6rem 0;font-size:.82rem;margin-top:auto}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:#C9CDD4}
+footer a:hover{color:var(--blue)}
+
+@media(max-width:860px){
+  .grid-2,.grid-2.equal{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+  .nav-actions .btn-line{display:none}
+  main{padding:2rem 0 3rem}
+  .card{padding:1.5rem}
+}

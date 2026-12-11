@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace entreprise — Job.research Madagascar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo">
+        <svg viewBox="0 0 120 120" aria-label="Logo Job.research">
+          <rect x="4" y="4" width="112" height="112" fill="#0F6CFF"/>
+          <text x="60" y="44" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="800" textLength="96" lengthAdjust="spacingAndGlyphs">Job.research</text>
+          <text x="100" y="62" text-anchor="end" fill="#fff" font-family="Inter,Arial" font-size="11" font-weight="500" textLength="58" lengthAdjust="spacingAndGlyphs">MADAGASCAR</text>
+        </svg>
+        <div><div class="lname">Job.<span>research</span></div><div class="ltag">Madagascar</div></div>
+      </a>
+      <div class="nav-actions">
+        <a href="/#offres" class="btn btn-line">Voir les offres</a>
+        <button class="btn btn-blue" id="logoutBtn">Déconnexion</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="badge">Espace entreprise</span>
+        <h1 id="hello" style="margin-top:.6rem">Bonjour…</h1>
+      </div>
+      <a href="#publish" class="btn btn-dark">+ Publier une offre</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="s"><b id="sOffers">0</b><span>offres publiées</span></div>
+      <div class="s"><b id="sApps">0</b><span>candidatures reçues</span></div>
+      <div class="s"><b id="sCompany">—</b><span>entreprise</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="publish">
+        <h1 style="font-size:1.05rem" id="formTitle">Publier une offre</h1>
+        <p class="sub" style="margin-bottom:.4rem">Elle apparaîtra immédiatement sur le site.</p>
+        <form id="offerForm">
+          <input type="hidden" id="editId">
+          <label for="title">Titre du poste *</label>
+          <input id="title" required placeholder="Comptable Senior H/F">
+          <div class="row">
+            <div>
+              <label for="city">Ville *</label>
+              <input id="city" required placeholder="Antananarivo">
+            </div>
+            <div>
+              <label for="type">Contrat *</label>
+              <select id="type" required>
+                <option>CDI</option><option>CDD</option><option>Stage</option>
+                <option>Freelance</option><option>Intérim</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="sector">Secteur</label>
+              <input id="sector" placeholder="Finance">
+            </div>
+            <div>
+              <label for="salary">Salaire</label>
+              <input id="salary" placeholder="1,8 – 2,4 M Ar">
+            </div>
+          </div>
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Missions, profil recherché, avantages…"></textarea>
+          <button class="btn btn-blue btn-block" style="margin-top:1.3rem" type="submit" id="submitBtn">Publier l'offre</button>
+          <button class="btn btn-line btn-block" style="margin-top:.6rem;display:none" type="button" id="cancelEdit" onclick="resetForm()">Annuler la modification</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="page-head" style="margin-bottom:1rem">
+          <h1 style="font-size:1.15rem">Mes offres</h1>
+        </div>
+        <div class="list" id="offers"><div class="empty">Chargement…</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Job.research Madagascar</span>
+    <span><a href="/">Accueil</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let ME=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function since(ts){const d=Math.floor((Date.now()-ts)/86400e3);if(d<1)return "aujourd'hui";if(d===1)return 'hier';return 'il y a '+d+' j'}
+function initials(s){return s.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.href='/login.html';throw 0}const j=await r.json();if(!r.ok)throw j.error||'Erreur';return j}
+
+async function init(){
+  ME=await api('/api/auth/me');
+  if(ME.role!=='entreprise'){location.href='/espace-candidat.html';return}
+  document.getElementById('hello').textContent='Bonjour '+ME.name+' 👋';
+  document.getElementById('sCompany').textContent=ME.company||'—';
+  load();
+}
+const F=id=>document.getElementById(id);
+
+async function load(){
+  const rows=await api('/api/mes-offres');
+  document.getElementById('sOffers').textContent=rows.length;
+  document.getElementById('sApps').textContent=rows.reduce((n,o)=>n+(o.applicants||0),0);
+  const box=document.getElementById('offers');
+  if(!rows.length){box.innerHTML='<div class="empty">Aucune offre publiée.<br>Utilisez le formulaire pour en créer votre première.</div>';return}
+  box.innerHTML=rows.map(o=>`
+    <div class="item">
+      <div style="display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap">
+        <div>
+          <h3>${esc(o.title)}</h3>
+          <div class="meta">${esc(o.city)} · ${esc(o.sector||'—')} · ${esc(o.salary||'Salaire non précisé')}</div>
+        </div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <span class="tag">${esc(o.type)}</span>
+          <span class="tag ${o.applicants?'green':'grey'}">${o.applicants} candidature${o.applicants>1?'s':''}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-line btn-sm" onclick="toggleApplicants(${o.id},this)">Voir les candidats</button>
+        <button class="btn btn-line btn-sm" onclick='editOffer(${o.id})'>Modifier</button>
+        <button class="btn btn-red btn-sm" onclick="delOffer(${o.id})">Supprimer</button>
+      </div>
+      <div class="applicants" id="apps-${o.id}"></div>
+    </div>`).join('');
+}
+
+async function toggleApplicants(id,btn){
+  const box=document.getElementById('apps-'+id);
+  if(box.classList.contains('open')){box.classList.remove('open');return}
+  try{
+    const rows=await api('/api/offres/'+id+'/candidatures');
+    box.innerHTML = rows.length ? rows.map(c=>`
+      <div class="cand">
+        <div class="av">${initials(c.name)}</div>
+        <div>
+          <b>${esc(c.name)}</b>
+          <small>${esc(c.headline||'Candidat')} · ${esc(c.city||'—')}</small>
+        </div>
+        <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+      </div>`).join('') : '<div class="empty" style="padding:1.2rem">Aucune candidature pour le moment.</div>';
+    box.classList.add('open');
+    btn.textContent='Masquer';
+  }catch(e){toast(e)}
+}
+
+async function editOffer(id){
+  const o=await api('/api/offres/'+id);
+  F('editId').value=o.id; F('title').value=o.title; F('city').value=o.city; F('type').value=o.type;
+  F('sector').value=o.sector; F('salary').value=o.salary; F('description').value=o.description;
+  document.getElementById('formTitle').textContent="Modifier l'offre";
+  document.getElementById('submitBtn').textContent='Enregistrer les modifications';
+  document.getElementById('cancelEdit').style.display='';
+  document.getElementById('publish').scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm(){
+  document.getElementById('offerForm').reset(); F('editId').value='';
+  document.getElementById('formTitle').textContent="Publier une offre";
+  document.getElementById('submitBtn').textContent="Publier l'offre";
+  document.getElementById('cancelEdit').style.display='none';
+}
+
+document.getElementById('offerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const body=JSON.stringify({title:F('title').value,city:F('city').value,type:F('type').value,sector:F('sector').value,salary:F('salary').value,description:F('description').value});
+  try{
+    if(F('editId').value){
+      await api('/api/offres/'+F('editId').value,{method:'PUT',headers:{'Content-Type':'application/json'},body});
+      toast('Offre mise à jour ✓');
+    }else{
+      await api('/api/offres',{method:'POST',headers:{'Content-Type':'application/json'},body});
+      toast('Offre publiée ✓');
+    }
+    resetForm(); load();
+  }catch(e){toast(e)}
+});
+
+async function delOffer(id){
+  if(!confirm('Supprimer cette offre ? Les candidatures seront aussi supprimées.'))return;
+  try{await api('/api/offres/'+id,{method:'DELETE'});toast('Offre supprimée');load()}catch(e){toast(e)}
+}
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await fetch('/api/auth/logout',{method:'POST'});location.href='/';
+});
+
+init().catch(()=>{});
+</script>
+</body>
+</html>

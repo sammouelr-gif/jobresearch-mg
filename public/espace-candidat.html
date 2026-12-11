@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace candidat — Job.research Madagascar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo">
+        <svg viewBox="0 0 120 120" aria-label="Logo Job.research">
+          <rect x="4" y="4" width="112" height="112" fill="#0F6CFF"/>
+          <text x="60" y="44" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="800" textLength="96" lengthAdjust="spacingAndGlyphs">Job.research</text>
+          <text x="100" y="62" text-anchor="end" fill="#fff" font-family="Inter,Arial" font-size="11" font-weight="500" textLength="58" lengthAdjust="spacingAndGlyphs">MADAGASCAR</text>
+        </svg>
+        <div><div class="lname">Job.<span>research</span></div><div class="ltag">Madagascar</div></div>
+      </a>
+      <div class="nav-actions">
+        <a href="/#offres" class="btn btn-line">Voir les offres</a>
+        <button class="btn btn-blue" id="logoutBtn">Déconnexion</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="badge">Espace candidat</span>
+        <h1 id="hello" style="margin-top:.6rem">Bonjour…</h1>
+      </div>
+      <a href="/#offres" class="btn btn-dark">Trouver un emploi →</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="s"><b id="sApps">0</b><span>candidatures envoyées</span></div>
+      <div class="s"><b id="sOffres">0</b><span>offres disponibles</span></div>
+      <div class="s"><b id="sCity">—</b><span>votre ville</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h1 style="font-size:1.05rem">Mon profil</h1>
+        <p class="sub" style="margin-bottom:.4rem">Visible par les recruteurs.</p>
+        <form id="profile">
+          <label for="name">Nom complet</label>
+          <input id="name" required>
+          <label for="city">Ville</label>
+          <input id="city" placeholder="Antananarivo">
+          <label for="headline">Titre professionnel</label>
+          <input id="headline" placeholder="Développeur Web Junior">
+          <label for="email">E-mail</label>
+          <input id="email" disabled style="background:#F5F6F8;color:var(--grey)">
+          <button class="btn btn-blue btn-block" style="margin-top:1.3rem" type="submit">Enregistrer le profil</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="page-head" style="margin-bottom:1rem">
+          <h1 style="font-size:1.15rem">Mes candidatures</h1>
+        </div>
+        <div class="list" id="apps"><div class="empty">Chargement…</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Job.research Madagascar</span>
+    <span><a href="/">Accueil</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let ME=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function since(ts){const d=Math.floor((Date.now()-ts)/86400e3);if(d<1)return "aujourd'hui";if(d===1)return 'hier';return 'il y a '+d+' j'}
+function initials(s){return s.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}
+
+async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.href='/login.html';throw 0}const j=await r.json();if(!r.ok)throw j.error||'Erreur';return j}
+
+async function init(){
+  ME=await api('/api/auth/me');
+  if(ME.role!=='candidat'){location.href='/espace-entreprise.html';return}
+  const g=id=>document.getElementById(id);
+  g('hello').textContent='Bonjour '+ME.name+' 👋';
+  g('name').value=ME.name; g('city').value=ME.city; g('headline').value=ME.headline; g('email').value=ME.email;
+  g('sCity').textContent=ME.city||'—';
+  const offres=await fetch('/api/offres').then(r=>r.json()).catch(()=>[]);
+  g('sOffres').textContent=offres.length;
+  loadApps();
+}
+
+async function loadApps(){
+  const rows=await api('/api/mes-candidatures');
+  document.getElementById('sApps').textContent=rows.length;
+  const box=document.getElementById('apps');
+  if(!rows.length){box.innerHTML='<div class="empty">Aucune candidature pour le moment.<br><a href="/#offres" style="color:var(--blue);font-weight:700">Parcourir les offres →</a></div>';return}
+  box.innerHTML=rows.map(a=>`
+    <div class="item">
+      <div style="display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap">
+        <div>
+          <h3>${a.title}</h3>
+          <div class="meta">${a.company} · ${a.city}</div>
+        </div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <span class="tag">${a.type}</span><span class="tag green">Envoyée ${since(a.created_at)}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-line btn-sm" onclick="withdraw(${a.id})">Annuler ma candidature</button>
+      </div>
+    </div>`).join('');
+}
+
+async function withdraw(id){
+  if(!confirm('Annuler cette candidature ?'))return;
+  try{await api('/api/candidatures/'+id,{method:'DELETE'});toast('Candidature annulée');loadApps()}catch(e){toast(e)}
+}
+
+document.getElementById('profile').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id);
+  try{await api('/api/me',{method:'PUT',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:g('name').value,city:g('city').value,headline:g('headline').value})});
+    toast('Profil enregistré ✓')}catch(e){toast(e)}
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await fetch('/api/auth/logout',{method:'POST'});location.href='/';
+});
+
+init().catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscription — Job.research Madagascar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo">
+        <svg viewBox="0 0 120 120" aria-label="Logo Job.research">
+          <rect x="4" y="4" width="112" height="112" fill="#0F6CFF"/>
+          <text x="60" y="44" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="800" textLength="96" lengthAdjust="spacingAndGlyphs">Job.research</text>
+          <text x="100" y="62" text-anchor="end" fill="#fff" font-family="Inter,Arial" font-size="11" font-weight="500" textLength="58" lengthAdjust="spacingAndGlyphs">MADAGASCAR</text>
+        </svg>
+        <div><div class="lname">Job.<span>research</span></div><div class="ltag">Madagascar</div></div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-line">Retour au site</a>
+        <a href="/login.html" class="btn btn-blue">Connexion</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="card auth-card wide">
+    <h1>Créer un compte gratuit</h1>
+    <p class="sub">Deux espaces distincts : un pour chercher un emploi, un pour recruter.</p>
+
+    <div class="roles">
+      <div class="role on" data-role="candidat" id="rCand">
+        <span class="emo">🔍</span>
+        <b>Je cherche un emploi</b>
+        <small>Postulez aux offres, suivez vos candidatures</small>
+      </div>
+      <div class="role" data-role="entreprise" id="rEnt">
+        <span class="emo">🏢</span>
+        <b>Je recrute</b>
+        <small>Publiez vos offres, recevez des CV</small>
+      </div>
+    </div>
+
+    <form id="f">
+      <input type="hidden" id="role" value="candidat">
+
+      <div class="row">
+        <div>
+          <label for="name">Nom complet</label>
+          <input id="name" required placeholder="Jean Rakoto">
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" required placeholder="vous@exemple.mg">
+        </div>
+      </div>
+
+      <div id="candFields">
+        <div class="row">
+          <div>
+            <label for="city">Ville</label>
+            <input id="city" placeholder="Antananarivo">
+          </div>
+          <div>
+            <label for="headline">Poste recherché / titre pro</label>
+            <input id="headline" placeholder="Développeur Web Junior">
+          </div>
+        </div>
+      </div>
+
+      <div id="entFields" style="display:none">
+        <label for="company">Nom de l'entreprise</label>
+        <input id="company" placeholder="Axian Group">
+      </div>
+
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="6 caractères minimum">
+
+      <div class="err" id="err"></div>
+
+      <button class="btn btn-blue btn-block" style="margin-top:1.4rem" type="submit" id="submit">Créer mon compte</button>
+    </form>
+
+    <p class="hint">Déjà inscrit ? <a href="/login.html">Connectez-vous</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Job.research Madagascar</span>
+    <span><a href="/">Accueil</a> · <a href="/login.html">Connexion</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const roles=document.querySelectorAll('.role');
+roles.forEach(r=>r.addEventListener('click',()=>{
+  roles.forEach(x=>x.classList.remove('on')); r.classList.add('on');
+  const isCand = r.dataset.role==='candidat';
+  document.getElementById('role').value=r.dataset.role;
+  document.getElementById('candFields').style.display=isCand?'':'none';
+  document.getElementById('entFields').style.display=isCand?'none':'';
+  document.getElementById('name').placeholder=isCand?'Jean Rakoto':'Rado Andria';
+  document.getElementById('company').required=!isCand;
+}));
+document.getElementById('f').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const g = id => document.getElementById(id);
+  const btn=g('submit'); btn.disabled=true; btn.textContent='Création…';
+  try{
+    const r=await fetch('/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        role:g('role').value, name:g('name').value, email:g('email').value, password:g('password').value,
+        city:g('city').value, headline:g('headline').value, company:g('company').value
+      })});
+    const j=await r.json();
+    if(!r.ok){ const err=g('err'); err.textContent=j.error||'Erreur'; err.classList.add('show'); btn.disabled=false; btn.textContent='Créer mon compte'; return; }
+    location.href = j.role==='entreprise' ? '/espace-entreprise.html' : '/espace-candidat.html';
+  }catch(ex){ toast('Erreur réseau'); btn.disabled=false; btn.textContent='Créer mon compte'; }
+});
+</script>
+</body>
+</html>

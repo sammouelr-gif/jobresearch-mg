@@ -1,0 +1,17 @@
+{
+  "name": "jobresearch-madagascar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Job.research Madagascar - plateforme d'offres d'emploi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

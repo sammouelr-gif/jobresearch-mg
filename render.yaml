@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jobresearch-mg
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
