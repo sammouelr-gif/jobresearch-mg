@@ -105,3 +105,15 @@ footer a:hover{color:var(--blue)}
   main{padding:2rem 0 3rem}
   .card{padding:1.5rem}
 }
+@media(max-width:620px){
+  nav{height:64px}
+  .logo svg{height:36px;width:36px}
+  .logo .lname{font-size:.95rem}
+  .logo .ltag{display:none}
+  .nav-actions .btn{padding:.65rem 1.1rem;font-size:.83rem}
+  .auth-card,.auth-card.wide{margin:1.2rem auto;padding:1.4rem}
+  h1{font-size:1.4rem}
+  .stat-row .s{padding:.85rem 1.1rem}
+  .page-head h1{font-size:1.3rem}
+  footer .wrap{flex-direction:column;gap:.5rem;text-align:center}
+}

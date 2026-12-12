@@ -23,7 +23,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{text-decoration:none;color:inherit}
   img{max-width:100%;display:block}
   .wrap{width:min(1180px,92%);margin:0 auto}
@@ -208,7 +208,7 @@
     .split.rev .txt{order:0}
     .cats,.jobs{grid-template-columns:repeat(2,1fr)}
     .f-grid{grid-template-columns:1fr 1fr}
-    .menu,#authBox{display:none}
+    .menu,#authBox{display:none!important}
     .burger{display:flex}
     .hero-art{display:none}
     section{padding:4rem 0}
@@ -218,9 +218,25 @@
   }
   @media(max-width:620px){
     .cats,.jobs,.stats,.f-grid{grid-template-columns:1fr}
-    .search-bar{flex-direction:column;border-radius:22px;padding:1rem;gap:.8rem}
-    .search-bar .btn{justify-content:center}
+    .search-bar{flex-direction:column;border-radius:22px;padding:1rem;gap:.8rem;align-items:stretch}
+    .search-bar .btn{justify-content:center;width:100%}
+    #loc{max-width:none!important;border-left:none!important;padding-left:0!important;border-top:1px solid #EEE;padding-top:.8rem}
+    .cta-form{flex-direction:column;border-radius:22px;padding:1rem;gap:.75rem}
+    .cta-form input{padding:.45rem .6rem}
+    .cta-form .btn{width:100%;justify-content:center}
     .sec-head{align-items:flex-start}
+    nav{height:66px}
+    .logo svg{height:36px;width:36px}
+    .logo .lname{font-size:.95rem}
+    .logo .ltag{display:none}
+    .icon-btn{width:38px;height:38px}
+    .strip{border-radius:18px;padding:1.4rem 1.2rem;gap:1.2rem}
+    .strip .lbl{max-width:none}
+    .art{min-height:300px;padding:1.4rem}
+    .chip{font-size:.7rem;padding:.4rem .7rem}
+    .dark-sec,.cta{padding:2.5rem 1.2rem;border-radius:20px}
+    .job,.cat,.item{padding:1.15rem}
+    .float{display:none}
   }
   .mobile-menu{display:none;flex-direction:column;gap:.2rem;padding:1rem 0 1.4rem;border-top:1px solid var(--line)}
   .mobile-menu.open{display:flex}
